@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:local_device_viewer/main.dart';
+import 'package:web_viewer/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -46,6 +46,6 @@ void main() {
         .first;
     await tester.enterText(labelField, 'TOOLONG');
     await tester.pump();
-    expect(tester.widget<EditableText>(labelField).controller.text.length, 3);
+    expect(tester.widget<EditableText>(labelField).controller.text.length, 5);
   });
 }

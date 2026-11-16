@@ -1,4 +1,4 @@
-package com.example.local_device_viewer
+package com.example.web_viewer
 
 import io.flutter.embedding.android.FlutterActivity
 

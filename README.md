@@ -1,4 +1,4 @@
-# local_device_viewer
+# web_viewer
 
 A new Flutter project.
 
