@@ -19,3 +19,14 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+
+
+Complete, revised Flutter code (lib/main.dart) in version 1.0.2.3
+The following features have been integrated directly into the code:
+• Crash fix: The view now checks for `_webViewController == null` instead of relying on the text in the input field.
+• Domain restriction (`onNavigationRequest`): The WebView tracks the host/IP address of the loaded page (`_allowedHost`). Clicks on external links or redirects to other domains are blocked, accompanied by a brief notification.
+• JavaScript disabled: Setting `JavaScriptMode.disabled` significantly reduces the attack surface. (Note: If a local device requires a dynamic interface—resulting in an empty screen—you can change this value back to `JavaScriptMode.unrestricted`.)
+• Android back navigation (`PopScope`): Pressing the Android back button now navigates back within the device interface before closing the app.
+• Efficient saving: The current address is now saved only upon an explicit user action, rather than during every internal page transition.
+
