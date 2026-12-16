@@ -72,7 +72,7 @@ class _DeviceViewerPageState extends State<DeviceViewerPage> {
 
   WebViewController _ensureWebViewController() {
     return _webViewController ??= WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.disabled) // .unrestricted)  // changed in v1.0.2.3
+      ..setJavaScriptMode(JavaScriptMode.unrestricted) // .disabled)  - changed in v1.0.2.3 - back to unrestricted in v1.0.3 because some websites need JS to work properly
       ..setNavigationDelegate(
         NavigationDelegate(
           //--- changed in v1.0.2.3
@@ -406,12 +406,8 @@ class _FavoriteDialogState extends State<_FavoriteDialog> {
         controller: _labelController,
         autofocus: true,
         maxLength: 5,
-        textCapitalization: TextCapitalization.characters,
-        decoration: const InputDecoration(
-          labelText: 'Button text',
-          hintText: 'Max. 5 characters',
-          counterText: '',
-        ),
+        // changed in 1.0.3 - textCapitalization: TextCapitalization.characters,
+        decoration: const InputDecoration( labelText: 'Button text', hintText: 'Max. 5 characters', counterText: '',),
         validator: (value) => value == null || value.trim().isEmpty ? 'Enter button text.' : null,
       ),
       const SizedBox(height: 8),
